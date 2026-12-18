@@ -9,6 +9,7 @@ import {
   ArrowRight,
   ChevronDown,
   Download,
+  ExternalLink,
   Menu,
   Moon,
   Sun,
@@ -23,6 +24,40 @@ const navLinks = [
   { label: "Experience", href: "/experience" },
   { label: "Contact", href: "/contact" },
 ];
+
+function ResumeMenuLinks({ onSelect }: { onSelect: () => void }) {
+  const linkClassName =
+    "inline-flex items-center gap-1.5 rounded-md px-1.5 py-2 text-xs font-semibold text-text transition-colors hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+
+  return profile.resumes.map((resume) => (
+    <div key={resume.fileName} className="min-w-0 rounded-xl border border-border bg-surface/85 px-2.5 py-2">
+      <p className="px-1.5 text-sm font-semibold text-text">{resume.label}</p>
+      <div className="flex flex-wrap gap-x-2">
+        <a
+          href={resume.href}
+          download={resume.fileName}
+          aria-label={`Download ${resume.label}`}
+          onClick={onSelect}
+          className={linkClassName}
+        >
+          <Download aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
+          Download
+        </a>
+        <a
+          href={resume.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Preview ${resume.label} (opens in a new tab)`}
+          onClick={onSelect}
+          className={linkClassName}
+        >
+          <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 text-accent-2" />
+          Preview
+        </a>
+      </div>
+    </div>
+  ));
+}
 
 export function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -162,7 +197,7 @@ export function Navbar() {
               type="button"
               onClick={() => setCvOpen((o) => !o)}
               aria-expanded={cvOpen}
-              aria-haspopup="menu"
+              aria-controls="resume-menu"
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-border bg-surface/85 px-3.5 py-2 text-sm font-semibold tracking-normal text-text backdrop-blur-md transition-all duration-200 hover:border-accent/50 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Download className="h-4 w-4 text-accent" />
@@ -176,43 +211,14 @@ export function Navbar() {
             <AnimatePresence>
               {cvOpen && (
                 <motion.div
-                  role="menu"
+                  id="resume-menu"
                   initial={{ opacity: 0, y: 6, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl border border-border bg-surface/95 p-1.5 shadow-card-hover backdrop-blur-xl"
+                  className="absolute right-0 mt-2 grid w-64 gap-1.5 rounded-2xl border border-border bg-surface/95 p-1.5 shadow-card-hover backdrop-blur-xl"
                 >
-                  <a
-                    href={profile.links.laravelCv}
-                    download="Muhammad-Arsalan-Laravel-CV.pdf"
-                    role="menuitem"
-                    onClick={() => setCvOpen(false)}
-                    className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm tracking-normal text-text transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <div>
-                      <div className="font-semibold">Laravel CV</div>
-                      <div className="text-xs text-text-muted">
-                        PHP / Laravel
-                      </div>
-                    </div>
-                    <Download className="h-4 w-4 text-accent" />
-                  </a>
-                  <a
-                    href={profile.links.dotnetCv}
-                    download="Muhammad-Arsalan-DotNet-CV.pdf"
-                    role="menuitem"
-                    onClick={() => setCvOpen(false)}
-                    className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm tracking-normal text-text transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <div>
-                      <div className="font-semibold">.NET CV</div>
-                      <div className="text-xs text-text-muted">
-                        C# / ASP.NET Core
-                      </div>
-                    </div>
-                    <Download className="h-4 w-4 text-accent-2" />
-                  </a>
+                  <ResumeMenuLinks onSelect={() => setCvOpen(false)} />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -302,24 +308,7 @@ export function Navbar() {
 
               <div className="mt-4 space-y-2.5 border-t border-border pt-4">
                 <div className="grid grid-cols-2 gap-2.5">
-                  <a
-                    href={profile.links.laravelCv}
-                    download="Muhammad-Arsalan-Laravel-CV.pdf"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 py-2.5 text-xs font-semibold tracking-normal text-text hover:bg-surface-hover"
-                  >
-                    <Download className="h-3.5 w-3.5 text-accent" />
-                    <span>Laravel CV</span>
-                  </a>
-                  <a
-                    href={profile.links.dotnetCv}
-                    download="Muhammad-Arsalan-DotNet-CV.pdf"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-3 py-2.5 text-xs font-semibold tracking-normal text-text hover:bg-surface-hover"
-                  >
-                    <Download className="h-3.5 w-3.5 text-accent-2" />
-                    <span>.NET CV</span>
-                  </a>
+                  <ResumeMenuLinks onSelect={() => setMobileOpen(false)} />
                 </div>
 
                 <Link

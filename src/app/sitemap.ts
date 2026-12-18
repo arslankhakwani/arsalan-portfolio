@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getAllProjects } from "@/lib/projects";
+import { profile } from "@/data/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://arsalan-khakwani-portfolio.vercel.app";
+  const baseUrl = profile.links.portfolio;
   const staticRoutes = [
     { path: "", priority: 1 },
     { path: "/about", priority: 0.85 },

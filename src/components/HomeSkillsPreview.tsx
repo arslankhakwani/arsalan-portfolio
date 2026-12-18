@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Code2, Database, Server } from "lucide-react";
 import { profile } from "@/data/profile";
+import { skillHighlights } from "@/data/skills";
 import { Reveal } from "./Reveal";
 
 export function HomeSkillsPreview() {
-  const laravelGroup = profile.skills.primary[0];
-  const dbGroup = profile.skills.primary[1];
-  const dotnetGroup = profile.skills.secondary[0];
-
   return (
     <section className="border-y border-border/80 bg-bg-soft/60 py-20 backdrop-blur-sm sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
@@ -26,10 +23,10 @@ export function HomeSkillsPreview() {
             </div>
 
             <Link
-              href="/about"
+              href="/about#skills"
               className="group inline-flex w-fit items-center gap-2 rounded-xl border border-border bg-surface/90 px-4 py-2.5 text-sm font-semibold text-text shadow-card transition-all duration-200 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <span>Full stack &amp; about</span>
+              <span>View all skills</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
@@ -46,12 +43,12 @@ export function HomeSkillsPreview() {
                 <div>
 
                   <h3 className="font-display text-lg font-bold text-text">
-                    {laravelGroup.category}
+                    Laravel &amp; PHP
                   </h3>
                 </div>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                {laravelGroup.items.slice(0, 8).map((skill) => (
+                {skillHighlights.laravel.map((skill) => (
                   <span
                     key={skill}
                     className="rounded-lg border border-accent/25 bg-surface px-2.5 py-1 text-xs font-medium text-text"
@@ -73,12 +70,12 @@ export function HomeSkillsPreview() {
                 <div>
 
                   <h3 className="font-display text-lg font-bold text-text">
-                    {dbGroup.category}
+                    Databases &amp; ORM
                   </h3>
                 </div>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                {dbGroup.items.map((skill) => (
+                {skillHighlights.databases.map((skill) => (
                   <span
                     key={skill}
                     className="rounded-lg border border-accent/25 bg-surface px-2.5 py-1 text-xs font-medium text-text"
@@ -99,12 +96,12 @@ export function HomeSkillsPreview() {
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-bold text-text">
-                    {dotnetGroup.category}
+                    Freelance .NET
                   </h3>
                 </div>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                {dotnetGroup.items.map((skill) => (
+                {skillHighlights.dotnet.map((skill) => (
                   <span
                     key={skill}
                     className="rounded-lg border border-accent/25 bg-surface px-2.5 py-1 text-xs font-medium text-text"

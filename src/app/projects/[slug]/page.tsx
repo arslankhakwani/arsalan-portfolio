@@ -21,10 +21,13 @@ import {
 } from "@/lib/projects";
 import { Reveal } from "@/components/Reveal";
 import { HomeCtaSection } from "@/components/HomeCtaSection";
+import { createPageMetadata, notFoundMetadata } from "@/lib/metadata";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
@@ -37,25 +40,15 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return {
-      title: "Project Not Found",
-    };
+    return notFoundMetadata;
   }
 
-  return {
+  return createPageMetadata({
+    path: `/projects/${project.slug}`,
     title: project.title,
     description: project.shortDescription,
-    openGraph: {
-      title: `${project.title} — Muhammad Arsalan`,
-      description: project.shortDescription,
-      images: [
-        {
-          url: project.coverImage,
-          alt: project.title,
-        },
-      ],
-    },
-  };
+    image: { url: project.coverImage, alt: project.title },
+  });
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
@@ -78,9 +71,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const extraScreenshots = (project.screenshots || []).filter(
     (shot) => shot.src !== project.coverImage
   );
-  const coverCaption = project.screenshots?.find(
-    (shot) => shot.src === project.coverImage
-  )?.caption;
+  const cover = project.screenshots?.find((shot) => shot.src === project.coverImage);
+  const coverCaption = cover?.caption;
 
   return (
     <>
@@ -105,9 +97,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <span className="rounded-lg border border-border bg-surface px-3 py-1 text-xs font-medium text-text">
               {getProjectFeatureBadge(project)}
             </span>
-            <span className="font-mono text-xs text-text-muted">
-              · {project.date}
-            </span>
+            {project.date && (
+              <span className="font-mono text-xs text-text-muted">· {project.date}</span>
+            )}
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-text sm:text-5xl sm:leading-[1.1]">
@@ -118,31 +110,33 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.shortDescription}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-5 py-2.5 text-sm font-semibold text-on-accent shadow-glow transition-all duration-200 hover:scale-[1.02] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Github className="h-4 w-4" />
-                <span>View on GitHub</span>
-                <ExternalLink className="h-3.5 w-3.5 opacity-85" />
-              </a>
-            )}
-            {project.liveDemoUrl && (
-              <a
-                href={project.liveDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text shadow-card transition-all duration-200 hover:scale-[1.02] hover:border-accent/50 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <ExternalLink className="h-4 w-4 text-accent" />
-                <span>Live Demo</span>
-              </a>
-            )}
-          </div>
+          {(project.githubUrl || project.liveDemoUrl) && (
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-5 py-2.5 text-sm font-semibold text-on-accent shadow-glow transition-all duration-200 hover:scale-[1.02] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <Github className="h-4 w-4" />
+                  <span>View on GitHub</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-85" />
+                </a>
+              )}
+              {project.liveDemoUrl && (
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text shadow-card transition-all duration-200 hover:scale-[1.02] hover:border-accent/50 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <ExternalLink className="h-4 w-4 text-accent" />
+                  <span>Live Demo</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -155,7 +149,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <div className="relative aspect-[16/9] w-full">
                 <Image
                   src={project.coverImage}
-                  alt={`${project.title} cover graphic`}
+                  alt={cover?.alt ?? `${project.title} cover graphic`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 1024px"

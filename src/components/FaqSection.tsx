@@ -3,10 +3,13 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { profile } from "@/data/profile";
 import { Reveal } from "./Reveal";
 
-export function FaqSection() {
+export function FaqSection({
+  items,
+}: {
+  items: { question: string; answer: string }[];
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -28,7 +31,7 @@ export function FaqSection() {
 
         <Reveal delayMs={80}>
           <div className="mt-10 divide-y divide-border/80 rounded-2xl border border-border bg-surface/90 shadow-card backdrop-blur-md">
-            {profile.faqs.map((item, idx) => {
+            {items.map((item, idx) => {
               const isOpen = openIndex === idx;
               const panelId = `faq-panel-${idx}`;
               return (

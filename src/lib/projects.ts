@@ -22,7 +22,7 @@ export interface Project {
   tags: string[];
   stack: ProjectStack;
   type: ProjectType;
-  date: string;
+  date?: string;
   overview: string;
   role: string;
   features: string[];
@@ -52,7 +52,7 @@ export function getAllProjectSlugs(): string[] {
 export function formatProjectTypeLabel(type: ProjectType): string {
   switch (type) {
     case "employment":
-      return "Employment";
+      return "Professional";
     case "freelance":
       return "Freelance";
     case "personal":

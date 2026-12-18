@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/PageHeader";
 import { SelectedWork } from "@/components/SelectedWork";
 import { getAllProjects } from "@/lib/projects";
+import { profile } from "@/data/profile";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/projects",
   title: "Projects",
-  description:
-    "A selection of backend applications built by Muhammad Arsalan with Laravel, MySQL, ASP.NET Core, ASP.NET MVC, and SQL Server.",
-};
+  description: `Backend case studies by ${profile.name}, including multi-tenant Laravel applications and freelance ASP.NET MVC and ASP.NET Core MVC projects.`,
+});
 
 export default function ProjectsPage() {
   const projects = getAllProjects();
@@ -16,8 +17,8 @@ export default function ProjectsPage() {
     <>
       <PageHeader
         label="My Work"
-        headline="5 Projects. 2 Stacks. Real Systems."
-        subline="A selection of backend applications I've built with Laravel and .NET, each focused on clean architecture and reliable data handling."
+        headline="Laravel and .NET projects"
+        subline="Explore task management, tenant-aware reporting, e-commerce, and school management projects."
       />
       <SelectedWork projects={projects} />
     </>

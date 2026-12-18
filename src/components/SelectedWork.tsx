@@ -65,12 +65,10 @@ export function SelectedWork({
               My Work
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-text sm:text-4xl">
-              5 Projects. 2 Stacks. Real Systems.
+              Laravel and .NET case studies
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed tracking-normal text-text-muted">
-              A selection of backend applications I&apos;ve built with Laravel
-              and .NET, each focused on clean architecture and reliable data
-              handling.
+              Task management, multi-tenant reporting, e-commerce, and school management.
             </p>
           </Reveal>
         )}
@@ -155,10 +153,7 @@ export function SelectedWork({
                   </h2>
 
                   <p className="mt-3 text-sm leading-relaxed tracking-normal text-text-muted sm:text-base">
-                    A collaborative Laravel module organized into projects,
-                    folders, lists, and tasks—supporting task assignments,
-                    threaded comments, real-time Pusher notifications, and
-                    automated overdue task workflows via Laravel Scheduler.
+                    {featuredCaseStudy.overview}
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-2">

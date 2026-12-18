@@ -2,7 +2,13 @@ import { Globe, GraduationCap, Mail, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Reveal } from "./Reveal";
 
-export function AboutSection() {
+export function AboutSection({
+  laravelDuration,
+  dotnetDuration,
+}: {
+  laravelDuration: string;
+  dotnetDuration: string;
+}) {
   return (
     <section className="py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-6">
@@ -13,11 +19,23 @@ export function AboutSection() {
                 Overview
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-text sm:text-3xl">
-                {profile.aboutHeading}
+                Backend development
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-text-muted sm:text-lg">
-                {profile.summary}
-              </p>
+              {profile.summary.map((paragraph) => (
+                <p key={paragraph} className="mt-5 text-base leading-relaxed text-text-muted sm:text-lg">
+                  {paragraph}
+                </p>
+              ))}
+              <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                <div>
+                  <dt className="text-text-muted">Full-time Laravel</dt>
+                  <dd className="font-semibold text-text">{laravelDuration}</dd>
+                </div>
+                <div>
+                  <dt className="text-text-muted">Freelance .NET</dt>
+                  <dd className="font-semibold text-text">{dotnetDuration}</dd>
+                </div>
+              </dl>
             </div>
 
             <div className="lg:col-span-5">
@@ -97,25 +115,18 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="mt-5 divide-y divide-border/80">
-              {profile.education.map((edu) => (
-                <div
-                  key={edu.degree}
-                  className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-text">
-                      {edu.degree}
-                    </h3>
-                    <p className="text-xs font-medium text-text-muted">
-                      {edu.level}
-                    </p>
-                  </div>
-                  <span className="inline-flex self-start rounded-xl border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text-muted sm:self-auto">
-                    {edu.period}
-                  </span>
-                </div>
-              ))}
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="font-display text-base font-semibold text-text">
+                  {profile.education.degree}
+                </h3>
+                <p className="text-xs font-medium text-text-muted">
+                  {profile.education.level}
+                </p>
+              </div>
+              <span className="inline-flex self-start rounded-xl border border-border bg-bg-soft px-3 py-1 font-mono text-xs font-medium text-text-muted sm:self-auto">
+                {profile.education.period}
+              </span>
             </div>
           </div>
         </Reveal>

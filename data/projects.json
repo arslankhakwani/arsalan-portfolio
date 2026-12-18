@@ -2,242 +2,270 @@
   {
     "title": "Task Management System",
     "slug": "task-management-system",
-    "shortDescription": "Hierarchical project and task tracking with real-time Pusher notifications and automated overdue workflows.",
+    "shortDescription": "Laravel backend for a project, folder, list, and task hierarchy, with collaboration, real-time notifications, and overdue reminders.",
     "coverImage": "/images/projects/task-management.jpg",
-    "tags": ["Laravel", "MySQL", "Pusher", "REST APIs", "Laravel Scheduler"],
+    "tags": [
+      "Laravel",
+      "MySQL",
+      "RESTful APIs",
+      "Pusher",
+      "Laravel Scheduler"
+    ],
     "stack": "laravel",
     "type": "employment",
-    "date": "2025",
-    "overview": "A collaborative task management module built with PHP and Laravel to organize workspaces into projects, folders, lists, and actionable tasks. Designed to support fast team coordination with instant activity updates and reliable deadline tracking.",
-    "role": "Backend & Full-Stack Laravel Developer — responsible for database schema design, Eloquent relationships, API endpoints, real-time event broadcasting, and scheduled task automation.",
+    "overview": "A collaborative task management system that organizes work into projects, folders, lists, and tasks. Teams can assign work to multiple people, discuss tasks in threads, and track priorities and deadlines.",
+    "role": "I developed the task hierarchy and Eloquent relationships, built task APIs with dynamic column selection, and implemented assignment and comment notifications and scheduled overdue reminders.",
     "features": [
-      "Multi-level hierarchy: Projects, Folders, Lists, and Tasks with flexible status tracking",
-      "Task assignments, threaded comments, and activity history per task",
-      "Real-time in-app notifications powered by Pusher and Laravel Broadcasting",
-      "Automated overdue task detection and reminder triggers via Laravel Scheduler",
-      "Role-based access permissions and middleware guards across workspace actions"
+      "Project, folder, list, and task hierarchy",
+      "Multiple assignees and threaded task comments",
+      "Task statuses, priorities, due dates, and time estimates",
+      "Task ordering and position management",
+      "Dynamic column selection in task API responses",
+      "Real-time notifications for task assignments and new comments",
+      "Pusher private-channel broadcasting",
+      "Scheduled overdue task reminders"
     ],
     "techStack": [
       "PHP",
       "Laravel",
       "MySQL",
       "Eloquent ORM",
+      "RESTful APIs",
+      "Laravel Events",
       "Pusher",
       "Laravel Broadcasting",
-      "Laravel Scheduler",
-      "REST APIs"
+      "Laravel Scheduler"
     ],
     "challengesAndSolutions": [
       {
-        "challenge": "Deeply nested project-folder-list-task queries risked N+1 query bottlenecks when loading workspace dashboards.",
-        "solution": "Structured clean Eloquent relationships with eager loading, composite indexes on foreign keys, and scoped queries to keep list responses fast."
+        "challenge": "Keep nested task data organized while supporting different views of the same list.",
+        "solution": "Modeled the project, folder, list, and task hierarchy with Eloquent and let API consumers select the columns they need."
       },
       {
-        "challenge": "Keeping assigned team members updated immediately without requiring manual page refreshes or heavy polling.",
-        "solution": "Integrated Laravel Broadcasting with Pusher private channels so task assignments, status changes, and comments push to relevant users in real time."
+        "challenge": "Notify the relevant users when assignments or comments change.",
+        "solution": "Used Laravel Events and Broadcasting with Pusher private channels for assignment and comment notifications."
       },
       {
-        "challenge": "Reliably flagging overdue tasks across active workspaces without impacting request latency.",
-        "solution": "Offloaded overdue checks to a scheduled Artisan command running on Laravel Scheduler with batched database updates and queued notifications."
+        "challenge": "Send overdue reminders even when nobody is using the application.",
+        "solution": "Used Laravel Scheduler to check for overdue tasks and trigger reminders."
       }
     ],
     "screenshots": [
       {
         "src": "/images/projects/task-management.jpg",
-        "alt": "Task Management System architecture and workspace overview",
-        "caption": "Workspace hierarchy, real-time notification pipeline, and scheduled overdue processing."
+        "alt": "Task Management System cover illustration",
+        "caption": "Task hierarchy, private-channel notifications, and scheduled overdue reminders."
       }
-    ],
-    "githubUrl": "https://github.com/arslan-placeholder/task-management-system",
-    "liveDemoUrl": "https://demo-placeholder.example.com/task-management"
+    ]
   },
   {
     "title": "Multi-Tenant Business Management App",
     "slug": "multi-tenant-business-app",
-    "shortDescription": "Isolated tenant workspaces with role-based permissions and tenant-aware backend APIs in Laravel.",
+    "shortDescription": "Laravel business modules with tenant-specific data, role-based access, white-label email, and configurable reporting APIs.",
     "coverImage": "/images/projects/multi-tenant.jpg",
-    "tags": ["Laravel", "MySQL", "Multi-Tenancy", "RBAC", "Middleware"],
+    "tags": [
+      "Laravel",
+      "MySQL",
+      "Stancl Tenancy",
+      "RESTful APIs",
+      "Laravel Scheduler"
+    ],
     "stack": "laravel",
     "type": "employment",
-    "date": "2025",
-    "overview": "A multi-tenant business management web application built in Laravel where independent organizations operate within isolated tenant contexts. Engineered to keep tenant data strictly separated while sharing a maintainable core codebase.",
-    "role": "Laravel Developer — implemented tenant resolution middleware, tenant-specific database operations, role-based access control, and RESTful backend modules.",
+    "overview": "A business management application that identifies tenants by domain and keeps each organization’s data, access controls, and email branding in its own tenant context. Dynamic dashboard widgets draw on reporting APIs for orders, customers, and appointments.",
+    "role": "I implemented tenant-specific database operations, middleware-based authorization, white-label email branding, and reporting endpoints and scheduled data preparation for configurable dashboard widgets.",
     "features": [
-      "Tenant identification and context binding through custom Laravel middleware",
-      "Strict tenant-scoped data queries and tenant-specific database operations",
-      "Authentication and role-based access control (RBAC) per organization",
-      "RESTful APIs structured for clean frontend integration and predictable validation",
-      "Relational MySQL schema managed through versioned migrations and seeders"
+      "Domain-based tenant identification with Stancl Tenancy",
+      "Tenant-specific database operations and data isolation",
+      "Middleware-based authorization and role-based access control",
+      "White-label email branding per tenant",
+      "Configurable dashboard widgets with dynamic data sources for orders, customers, and appointments",
+      "User-selected columns with dynamic filters, sorting, and grouping",
+      "SUM, COUNT, AVG, MIN, MAX, and distinct record counting (COUNT_DISTINCT)",
+      "Scheduled reporting data preparation",
+      "Preview APIs for horizontal and vertical bar charts, pie charts, and line charts",
+      "Configurable KPI and detailed table responses"
     ],
     "techStack": [
       "PHP",
       "Laravel",
       "MySQL",
+      "Stancl Tenancy",
       "Eloquent ORM",
-      "Custom Middleware",
-      "RBAC",
-      "REST APIs"
+      "Middleware",
+      "RESTful APIs",
+      "Laravel Scheduler"
     ],
     "challengesAndSolutions": [
       {
-        "challenge": "Preventing cross-tenant data leaks across shared application endpoints and background operations.",
-        "solution": "Enforced tenant context resolution early in the request lifecycle via middleware and applied consistent scoping across models and database operations."
+        "challenge": "Keep database operations and business settings scoped to the organization making the request.",
+        "solution": "Resolved the tenant from the request domain with Stancl Tenancy, then used tenant-specific database operations and middleware-based role checks."
       },
       {
-        "challenge": "Supporting varying user permission levels across different tenant organizations.",
-        "solution": "Implemented relational role and permission pivot tables with middleware and policy checks tied to the authenticated user's tenant context."
+        "challenge": "Support different reporting configurations in the same dashboard.",
+        "solution": "Built reporting APIs that apply selected columns, filters, sorting, grouping, and aggregations, and return data for configurable KPI, table, and chart previews."
+      },
+      {
+        "challenge": "Prepare reporting data on a schedule.",
+        "solution": "Used Laravel Scheduler to run reporting data preparation for configurable widgets."
       }
     ],
     "screenshots": [
       {
         "src": "/images/projects/multi-tenant.jpg",
-        "alt": "Multi-Tenant Business Management App system diagram",
-        "caption": "Request-level tenant isolation, RBAC enforcement, and scoped MySQL data flow."
+        "alt": "Multi-Tenant Business Management App cover illustration",
+        "caption": "Tenant isolation, role-based access, and configurable reporting."
       }
-    ],
-    "githubUrl": "https://github.com/arslan-placeholder/multi-tenant-business-app",
-    "liveDemoUrl": "https://demo-placeholder.example.com/multi-tenant"
+    ]
   },
   {
     "title": "E-Commerce Web App",
     "slug": "laravel-ecommerce-web-app",
-    "shortDescription": "Full-featured Laravel storefront with catalog management, shopping cart, order flow, and user authentication.",
+    "shortDescription": "Personal Laravel storefront with product search, category filtering, a shopping cart, checkout, and order management.",
     "coverImage": "/images/projects/laravel-ecommerce.jpg",
-    "tags": ["PHP", "Laravel", "MySQL", "Blade", "Authentication"],
+    "tags": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Blade",
+      "Bootstrap"
+    ],
     "stack": "laravel",
     "type": "personal",
-    "date": "2025",
-    "overview": "A complete PHP and Laravel e-commerce web application covering storefront browsing, category filtering, cart persistence, checkout order creation, and user account management. Built with a focus on clean MVC structure and reliable relational data modeling.",
-    "role": "Sole Developer — designed the MySQL schema, built authentication and authorization flows, implemented catalog/cart/order logic, and styled the Blade views.",
+    "overview": "A Laravel e-commerce application for browsing a product catalog, searching and filtering by category, managing a cart, and checking out. Customers can sign in, and administrative routes protect order management.",
+    "role": "I developed the catalog, cart, checkout, and order workflows, including customer authentication, protected admin routes, and server-side validation.",
     "features": [
-      "Product catalog with category organization, search, and detailed product pages",
-      "Shopping cart workflow with quantity updates and order total calculation",
-      "End-to-end order placement and order status tracking for customers and admins",
-      "User registration, login, session security, and protected account routes",
-      "Admin CRUD management for products, categories, and customer orders"
+      "Product catalog with search and category filtering",
+      "Shopping cart and checkout management",
+      "Customer authentication and protected admin routes",
+      "Order management with server-side validation",
+      "Database transactions for order creation",
+      "Order-item pricing snapshots"
     ],
     "techStack": [
       "PHP",
       "Laravel",
       "MySQL",
-      "Blade",
       "Eloquent ORM",
-      "Bootstrap",
-      "HTML5 / CSS3"
+      "Blade",
+      "Bootstrap"
     ],
     "challengesAndSolutions": [
       {
-        "challenge": "Maintaining accurate order line items and pricing snapshots even if product prices change later.",
-        "solution": "Separated order items into a dedicated pivot-like table storing unit price and quantity at checkout time inside database transactions."
+        "challenge": "Preserve the price agreed at checkout when catalog prices change.",
+        "solution": "Recorded order-item pricing at checkout and saved the order and its items in a database transaction."
       },
       {
-        "challenge": "Protecting administrative catalog and order routes from standard customer sessions.",
-        "solution": "Added role verification middleware and form request validation across all administrative endpoints."
+        "challenge": "Restrict access to administrative actions and validate submitted data.",
+        "solution": "Protected admin routes and validated checkout and order inputs on the server."
       }
     ],
     "screenshots": [
       {
         "src": "/images/projects/laravel-ecommerce.jpg",
-        "alt": "Laravel E-Commerce Web App overview",
-        "caption": "Catalog, cart, checkout transaction flow, and admin management modules."
+        "alt": "Laravel E-Commerce Web App cover illustration",
+        "caption": "Product browsing, cart management, checkout, and orders."
       }
-    ],
-    "githubUrl": "https://github.com/arslan-placeholder/laravel-ecommerce",
-    "liveDemoUrl": "https://demo-placeholder.example.com/laravel-ecommerce"
+    ]
   },
   {
     "title": "E-Commerce MVC Application",
     "slug": "dotnet-ecommerce-mvc",
-    "shortDescription": "Freelance ASP.NET MVC storefront with a secure role-based admin panel, SQL Server backend, and responsive UI.",
+    "shortDescription": "Freelance ASP.NET MVC storefront and role-protected administration dashboard backed by Entity Framework and SQL Server.",
     "coverImage": "/images/projects/dotnet-ecommerce.jpg",
-    "tags": ["ASP.NET MVC", "SQL Server", "C#", "Bootstrap", "RBAC"],
+    "tags": [
+      "C#",
+      "ASP.NET MVC",
+      "Entity Framework",
+      "SQL Server",
+      "Razor Views"
+    ],
     "stack": "dotnet",
     "type": "freelance",
-    "date": "2024",
-    "overview": "A full-stack e-commerce web application delivered as a freelance project using ASP.NET MVC and SQL Server. Combines a responsive customer storefront with a secure administrative dashboard for day-to-day catalog and order operations.",
-    "role": "Freelance .NET Developer — built the backend controllers, SQL Server database layer, role-based authentication, admin CRUD dashboards, and responsive Bootstrap frontend.",
+    "overview": "An e-commerce application with a customer storefront, shopping cart, and checkout, plus an administration dashboard for managing products, categories, and orders. The interface uses responsive Razor Views and Bootstrap.",
+    "role": "I built the storefront and administration workflows, implemented authentication, authorization, and server-side validation, and optimized catalog and order queries.",
     "features": [
-      "Secure admin panel with full CRUD operations for products, categories, and orders",
-      "Role-based authentication and authorization separating admins and shoppers",
-      "SQL Server database integration with structured queries and Entity Framework",
-      "Responsive storefront UI built with Razor views and Bootstrap",
-      "Server-side validation and error handling across checkout and admin forms"
+      "Customer storefront with shopping cart and checkout",
+      "Product, category, and order management",
+      "Secure administration dashboard with protected admin actions",
+      "Authentication and role-based authorization",
+      "Server-side validation for checkout and management forms",
+      "LINQ queries and SQL Server indexing",
+      "Responsive Razor Views and Bootstrap interfaces"
     ],
     "techStack": [
       "C#",
       "ASP.NET MVC",
-      "SQL Server",
       "Entity Framework",
+      "SQL Server",
       "LINQ",
-      "Razor",
-      "Bootstrap",
-      "IIS"
+      "Razor Views",
+      "Bootstrap"
     ],
     "challengesAndSolutions": [
       {
-        "challenge": "Ensuring administrative actions could not be accessed directly via URL manipulation.",
-        "solution": "Applied custom authorization attributes and role checks at the controller and action level across all admin routes."
+        "challenge": "Protect management actions while allowing customers to browse and place orders.",
+        "solution": "Applied role-based authorization to admin actions and validated checkout and administration forms on the server."
       },
       {
-        "challenge": "Keeping product listing and order history queries snappy as catalog entries grew.",
-        "solution": "Optimized LINQ queries and SQL Server indexing to avoid redundant joins and over-fetching on listing pages."
+        "challenge": "Improve access to catalog and order data.",
+        "solution": "Refined LINQ queries through Entity Framework and used SQL Server indexing."
       }
     ],
     "screenshots": [
       {
         "src": "/images/projects/dotnet-ecommerce.jpg",
-        "alt": "ASP.NET MVC E-Commerce Application overview",
-        "caption": "Storefront interface, role-protected admin panel, and SQL Server order management."
+        "alt": "ASP.NET MVC storefront and administration cover illustration",
+        "caption": "Customer storefront, protected administration, and SQL Server order management."
       }
-    ],
-    "githubUrl": "https://github.com/arslan-placeholder/dotnet-ecommerce-mvc",
-    "liveDemoUrl": "https://demo-placeholder.example.com/dotnet-ecommerce"
+    ]
   },
   {
     "title": "School Management System",
     "slug": "school-management-system",
-    "shortDescription": "Layered ASP.NET Core MVC application with Entity Framework Core Code-First for academic operations.",
+    "shortDescription": "Freelance ASP.NET Core MVC application for academic records and student enrollment, built with EF Core and a three-layer architecture.",
     "coverImage": "/images/projects/school-management.jpg",
-    "tags": ["ASP.NET Core MVC", "EF Core", "SQL Server", "C#", "Layered Architecture"],
+    "tags": [
+      "C#",
+      "ASP.NET Core MVC",
+      "Entity Framework Core",
+      "SQL Server"
+    ],
     "stack": "dotnet",
     "type": "freelance",
-    "date": "2024",
-    "overview": "A freelance academic management system built with ASP.NET Core MVC and Entity Framework Core using a Code-First workflow. Structured with a clean separation of concerns across Controller, Business Logic (BL), and Data Access Layer (DAL) modules.",
-    "role": "Freelance .NET Developer — architected the 3-layer solution, authored EF Core Code-First models and migrations, implemented enrollment workflows, and configured dependency injection.",
+    "overview": "A school management application for maintaining student, teacher, and course records and enrolling students in courses. Its Controller, Business Logic (BL), and Data Access Layer (DAL) work with EF Core Code-First models in SQL Server.",
+    "role": "I developed the academic records and enrollment modules, modeled student–course relationships, created database migrations, and connected the three layers with dependency injection.",
     "features": [
-      "Dedicated modules for Students, Teachers, Courses, and Student Enrollments",
-      "Entity Framework Core Code-First models, relationships, and SQL Server migrations",
-      "Clean layered architecture separating Controllers, Business Logic (BL), and Data Access Layer (DAL)",
-      "Dependency Injection wiring services and repositories cleanly across layers",
-      "Form validation, relational integrity checks, and IIS deployment readiness"
+      "Student, teacher, and course management",
+      "Student enrollment with relational data validation",
+      "Explicit many-to-many student–course relationships",
+      "Entity Framework Core Code-First models and database migrations",
+      "Dependency injection across the Controller, Business Logic (BL), and Data Access Layer (DAL)"
     ],
     "techStack": [
       "C#",
       "ASP.NET Core MVC",
       "Entity Framework Core",
       "SQL Server",
-      "LINQ",
       "Dependency Injection",
-      "Razor"
+      "Code-First Migrations"
     ],
     "challengesAndSolutions": [
       {
-        "challenge": "Preventing business rules and data queries from becoming tightly coupled inside MVC controllers.",
-        "solution": "Separated the codebase into Controller, BL, and DAL layers connected via interfaces and ASP.NET Core's built-in Dependency Injection container."
+        "challenge": "Keep business rules and data access separate from web request handling.",
+        "solution": "Separated the Controller, Business Logic (BL), and Data Access Layer (DAL), using dependency injection to connect them."
       },
       {
-        "challenge": "Modeling many-to-many student-course enrollments with enrollment metadata cleanly.",
-        "solution": "Defined an explicit Enrollment join entity in EF Core Code-First with fluent configuration and validation rules in the business layer."
+        "challenge": "Model enrollment so a student can take several courses and each course can have multiple students.",
+        "solution": "Used an explicit enrollment relationship in EF Core Code-First and validated the related data in the application."
       }
     ],
     "screenshots": [
       {
         "src": "/images/projects/school-management.jpg",
-        "alt": "School Management System layered architecture overview",
-        "caption": "Controller, Business Logic, and Data Access layers backed by EF Core and SQL Server."
+        "alt": "School Management System cover illustration",
+        "caption": "Academic records and enrollments backed by EF Core and SQL Server."
       }
-    ],
-    "githubUrl": "https://github.com/arslan-placeholder/school-management-system",
-    "liveDemoUrl": "https://demo-placeholder.example.com/school-management"
+    ]
   }
 ]

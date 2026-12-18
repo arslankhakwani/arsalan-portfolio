@@ -3,7 +3,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Code2, Database, Server, Wrench } from "lucide-react";
-import { profile, SkillGroup } from "@/data/profile";
+import { profile } from "@/data/profile";
+import { skillGroups, type SkillGroup } from "@/data/skills";
 import { Reveal } from "./Reveal";
 
 const iconMap = {
@@ -13,13 +14,7 @@ const iconMap = {
   wrench: Wrench,
 };
 
-function SkillCard({
-  group,
-  highlighted,
-}: {
-  group: SkillGroup;
-  highlighted?: boolean;
-}) {
+function SkillCard({ group, highlighted }: { group: SkillGroup; highlighted: boolean }) {
   const Icon = iconMap[group.icon];
 
   return (
@@ -95,38 +90,13 @@ export function SkillsSection() {
           </p>
         </Reveal>
 
-        <div className="mt-12 space-y-12">
-          {/* Primary · Daily Use */}
-          <Reveal delayMs={60}>
-            <div>
-              <div className="mb-5 flex items-center gap-3">
-
-                <span className="h-px flex-1 bg-border" />
-              </div>
-
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {profile.skills.primary.map((group) => (
-                  <SkillCard key={group.category} group={group} highlighted />
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Also Experienced In · Freelance & Shared Tooling */}
-          <Reveal delayMs={120}>
-            <div>
-              <div className="mb-5 flex items-center gap-3">
-                <span className="h-px flex-1 bg-border" />
-              </div>
-
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {profile.skills.secondary.map((group) => (
-                  <SkillCard key={group.category} group={group} highlighted />
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
+        <Reveal delayMs={60} className="mt-10">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {skillGroups.map((group, index) => (
+              <SkillCard key={group.category} group={group} highlighted={index < 4} />
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

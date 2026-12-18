@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Github, Layers, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
+import { skillHighlights } from "@/data/skills";
 
 function TypewriterRoles({ roles }: { roles: string[] }) {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -66,7 +67,13 @@ function TypewriterRoles({ roles }: { roles: string[] }) {
   );
 }
 
-export function HeroSection() {
+export function HeroSection({
+  laravelDuration,
+  dotnetDuration,
+}: {
+  laravelDuration: string;
+  dotnetDuration: string;
+}) {
   return (
     <section className="relative flex min-h-[calc(100svh-4.25rem)] items-center overflow-hidden">
       <div className="relative mx-auto w-full max-w-6xl px-6 py-8 sm:py-12 lg:py-14">
@@ -90,11 +97,10 @@ export function HeroSection() {
             </div>
 
             <h1 className="font-display text-4xl font-bold tracking-[-0.02em] text-text sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]">
-              I build reliable{" "}
-              <span className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">
-                backend
-              </span>{" "}
-              systems.
+              {profile.role}
+              <span className="mt-2 block bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-2xl text-transparent sm:text-4xl">
+                {profile.stack}
+              </span>
             </h1>
 
             <TypewriterRoles roles={profile.heroRoles} />
@@ -109,8 +115,15 @@ export function HeroSection() {
                 href="/projects"
                 className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-6 py-3.5 text-sm font-semibold tracking-normal text-on-accent shadow-glow transition-all duration-200 hover:scale-[1.02] hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
-                <span>See my work</span>
+                <span>View Projects</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+
+              <Link
+                href="/contact"
+                className="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface/85 px-4 py-2 text-sm font-semibold text-text shadow-card transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Contact Me
               </Link>
 
               <div className="flex items-center gap-2.5">
@@ -134,7 +147,7 @@ export function HeroSection() {
                 </a>
                 <a
                   href={`mailto:${profile.email}`}
-                  aria-label="Email Muhammad Arsalan"
+                  aria-label={`Email ${profile.name}`}
                   className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface/85 text-text-muted shadow-card backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <Mail className="h-4 w-4" />
@@ -165,22 +178,30 @@ export function HeroSection() {
                   <Layers className="h-4 w-4" />
                 </span>
                 <h2 className="font-display text-lg font-bold tracking-normal text-text">
-                  Tech I work with
+                  Backend experience
                 </h2>
               </div>
 
               <div className="mt-5 space-y-4">
                 <div className="rounded-xl border border-accent/25 bg-accent/5 p-4">
                   <p className="text-sm leading-relaxed tracking-normal text-text">
-                    <span className="font-semibold text-accent">Laravel:</span>{" "}
-                    PHP · MySQL · REST APIs · Pusher · Multi-Tenancy · RBAC · Laravel Scheduler · Seeders · Eloquent ORM · factories · Middleware · Observer · Events · Listeners · Laravel Broadcast
+                    <span className="font-semibold text-accent">
+                      {profile.experience.laravel.role} at {profile.experience.laravel.company}
+                    </span>
+                    <span className="mt-1 block text-xs text-text-muted">
+                      {profile.experience.laravel.employmentType} · {laravelDuration}
+                    </span>
+                    <span className="mt-2 block">{skillHighlights.laravel.join(" · ")}</span>
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-border bg-bg-soft/80 p-4">
                   <p className="text-sm leading-relaxed tracking-normal text-text">
-                    <span className="font-semibold text-accent-2">.NET:</span>{" "}
-                    C# · ASP.NET Core · SQL Server · Entity Framework · Web Forms · MVC  · Razor Pages · LINQ · Dependency Injection · REST APIs · Data Access . Classes · Middleware
+                    <span className="font-semibold text-accent-2">
+                      {profile.experience.dotnet.role}
+                    </span>
+                    <span className="mt-1 block text-xs text-text-muted">{dotnetDuration}</span>
+                    <span className="mt-2 block">{skillHighlights.dotnet.join(" · ")}</span>
                   </p>
                 </div>
               </div>

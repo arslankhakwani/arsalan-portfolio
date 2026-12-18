@@ -20,9 +20,7 @@ export function HomeCtaSection() {
                 </span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
-                Looking for a dependable Laravel backend developer who can also
-                step into an ASP.NET codebase? Reach out directly by email or
-                send a note through the contact page.
+                Get in touch about Laravel backend roles or freelance ASP.NET development.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">

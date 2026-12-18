@@ -9,6 +9,7 @@ import {
   Linkedin,
   Loader2,
   Mail,
+  Phone,
   Send,
 } from "lucide-react";
 import { profile } from "@/data/profile";
@@ -27,7 +28,7 @@ export function ContactSection() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const subjectText = `Portfolio Inquiry from ${name || "Hiring Team"}`;
-  const bodyText = `Hi Muhammad Arsalan,\n\n${message}\n\n---\nFrom: ${name}\nReply-to: ${senderEmail}`;
+  const bodyText = `Hi ${profile.name},\n\n${message}\n\n---\nFrom: ${name}\nReply-to: ${senderEmail}`;
 
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     profile.email
@@ -144,6 +145,14 @@ export function ContactSection() {
                     </>
                   )}
                 </button>
+
+                <a
+                  href={profile.links.telephone}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm font-medium text-text shadow-card transition-all duration-200 hover:border-accent/50 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <Phone className="h-4 w-4 text-accent" />
+                  {profile.phone}
+                </a>
               </div>
 
               <div className="mt-8 space-y-3 border-t border-border/80 pt-6">

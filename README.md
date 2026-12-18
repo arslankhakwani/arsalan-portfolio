@@ -31,7 +31,6 @@ The **Selected Work** grid, **All / Laravel / .NET** filter counts, and **`/proj
   "tags": ["Laravel", "MySQL", "REST API"],
   "stack": "laravel",
   "type": "employment",
-  "date": "2026",
   "overview": "Detailed overview of what the system does and why it was built.",
   "role": "Your specific responsibilities in this project.",
   "features": [
@@ -51,9 +50,7 @@ The **Selected Work** grid, **All / Laravel / .NET** filter counts, and **`/proj
       "alt": "Screenshot description",
       "caption": "Optional caption shown under the image."
     }
-  ],
-  "githubUrl": "https://github.com/your-username/repo",
-  "liveDemoUrl": "https://your-demo-url.com"
+  ]
 }
 ```
 
@@ -61,27 +58,20 @@ The **Selected Work** grid, **All / Laravel / .NET** filter counts, and **`/proj
 - **`stack`**: `"laravel"` or `"dotnet"` (controls the filter toggle and badge)
 - **`type`**: `"employment"`, `"freelance"`, or `"personal"` (controls the label on the card)
 - **`slug`**: URL-friendly unique ID (generates `/projects/<slug>`)
+- **`date`**: Optional. Use a verified display date.
 - **`githubUrl` / `liveDemoUrl`**: Optional. Omit or remove the key if a project has no public repo or live link.
 
 ---
 
-## Replacing Placeholders & Enabling Direct Contact Form Emails
+## Profile, CVs, and Contact Form
 
-1. **CV PDFs**: Replace the placeholder files in `public/cv/` (keep the exact filenames, or update `links.laravelCv` / `links.dotnetCv` in `src/data/profile.ts`):
-   - `public/cv/Muhammad-Arsalan-Laravel-CV.pdf`
-   - `public/cv/Muhammad-Arsalan-DotNet-CV.pdf`
-2. **Profile & Dates**: Update `src/data/profile.ts`:
-   - LinkedIn and GitHub URLs (`links.linkedin`, `links.github`)
-   - Freelance `.NET Developer` dates (`[START DATE] – [END DATE / Present]`)
-   - Notice period wording in the FAQ if needed
-3. **Direct Email Sending (Contact Form)**:
-   - Without a key, the contact form provides **Send via Gmail (Web)** and **Default Mail App** buttons pre-filled with the visitor's message.
-   - To make the **Send Message** button send emails directly from the page with zero redirects:
-     1. Go to [web3forms.com](https://web3forms.com) (free), enter `arslankhakwani001@gmail.com`, and copy the Access Key sent to your email.
-     2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_KEY=your-key-here`.
-     3. When deploying on Vercel or Netlify, add `NEXT_PUBLIC_WEB3FORMS_KEY` in **Environment Variables**.
-4. **Project Links**: Update `githubUrl` and `liveDemoUrl` in `data/projects.json`
-5. **Domain URL**: Update `metadataBase` in `src/app/layout.tsx` and `baseUrl` in `src/app/sitemap.ts` to match your live Vercel or Netlify URL.
+- Update professional details and role start dates in `src/data/profile.ts`. Experience labels use completed calendar months in the Islamabad time zone. Update the detailed skills and homepage highlights in `src/data/skills.ts`.
+- Keep the public CV filenames when replacing the PDFs:
+  - `public/cv/Muhammad-Arsalan-Laravel-CV.pdf`
+  - `public/cv/Muhammad-Arsalan-DotNet-CV.pdf`
+- Update each CV’s revision in `src/data/profile.ts` to the first eight characters of its new SHA-256 hash. Download and preview links use that revision to fetch the new file.
+- Configure the site domain in `profile.links.portfolio`. The metadata, robots file, and sitemap use that value.
+- With no Web3Forms key, the contact form offers Gmail and the visitor’s default mail app. To enable direct sending, get an access key from [Web3Forms](https://web3forms.com) and set `NEXT_PUBLIC_WEB3FORMS_KEY` in `.env.local` or the hosting environment.
 
 ---
 

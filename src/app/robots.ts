@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { profile } from "@/data/profile";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://arsalan-khakwani-portfolio.vercel.app/sitemap.xml",
+    sitemap: `${profile.links.portfolio}/sitemap.xml`,
   };
 }

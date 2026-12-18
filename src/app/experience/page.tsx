@@ -1,23 +1,29 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/metadata";
+import { connection } from "next/server";
 import { PageHeader } from "@/components/PageHeader";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HomeCtaSection } from "@/components/HomeCtaSection";
+import { profile } from "@/data/profile";
+import { getExperienceSnapshot } from "@/lib/experience";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
+  path: "/experience",
   title: "Experience",
-  description:
-    "Work experience of Muhammad Arsalan — Laravel Developer at Netrix Cloud and Freelance .NET Developer.",
-};
+  description: `${profile.name}. ${profile.workSummary}`,
+});
 
-export default function ExperiencePage() {
+export default async function ExperiencePage() {
+  await connection();
+  const { laravel, dotnet } = getExperienceSnapshot();
+
   return (
     <>
       <PageHeader
         label="Experience"
         headline="Where I've contributed"
-        subline="Full-time Laravel backend development at Netrix Cloud alongside freelance ASP.NET MVC and ASP.NET Core deliveries."
+        subline={profile.workSummary}
       />
-      <ExperienceSection />
+      <ExperienceSection jobs={[laravel, dotnet]} />
       <HomeCtaSection />
     </>
   );

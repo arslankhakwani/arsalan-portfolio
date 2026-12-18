@@ -3,7 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { Building2 } from "lucide-react";
-import { profile, StatItem } from "@/data/profile";
+export interface StatItem {
+  value: string;
+  label: string;
+  numericValue?: number;
+  suffix?: string;
+  isTag?: boolean;
+}
 
 function AnimatedStatValue({ stat }: { stat: StatItem }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -49,14 +55,17 @@ function AnimatedStatValue({ stat }: { stat: StatItem }) {
 
   const count = displayValue ?? stat.numericValue;
   return (
-    <span ref={ref}>
-      {count}
-      {stat.suffix || ""}
-    </span>
+    <>
+      <span className="sr-only">{stat.value}</span>
+      <span ref={ref} aria-hidden="true">
+        {count}
+        {stat.suffix}
+      </span>
+    </>
   );
 }
 
-export function StatsStrip() {
+export function StatsStrip({ stats }: { stats: StatItem[] }) {
   return (
     <section
       aria-label="Key career highlights"
@@ -64,7 +73,7 @@ export function StatsStrip() {
     >
       <div className="mx-auto max-w-6xl px-6 py-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.stats.map((stat) => (
+          {stats.map((stat) => (
             <div
               key={stat.label}
               className={`flex flex-col justify-center rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card ${

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Plus_Jakarta_Sans,
   Space_Grotesk,
@@ -32,52 +32,39 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://arsalan-khakwani-portfolio.vercel.app"),
+  metadataBase: new URL(profile.links.portfolio),
   title: {
     default: profile.siteTitle,
     template: `%s | ${profile.name}`,
   },
-  description:
-    "Personal portfolio of Muhammad Arsalan, a backend developer at Netrix Cloud building reliable PHP, Laravel, and MySQL systems, with freelance experience in ASP.NET Core & MVC.",
+  description: profile.siteDescription,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: profile.links.portfolio }],
   keywords: [
-    "Muhammad Arsalan",
+    profile.name,
     "Laravel Developer",
-    "PHP Backend Developer",
+    "PHP Developer",
+    "Backend Developer",
+    ".NET Developer",
+    "ASP.NET Core Developer",
+    "C# Developer",
+    "RESTful API Development",
     "MySQL",
-    "ASP.NET Core",
-    "ASP.NET MVC",
-    "Islamabad",
-    "Pakistan",
-    "Netrix Cloud",
+    "SQL Server",
+    "Multi-Tenant Applications",
+    "Software Developer Pakistan",
   ],
-  authors: [{ name: profile.name }],
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: profile.siteTitle,
-    description:
-      "Backend developer building reliable web applications with Laravel, MySQL, REST APIs, multi-tenancy, and ASP.NET Core / MVC.",
-    siteName: `${profile.name} Portfolio`,
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${profile.name} — Backend Developer Portfolio`,
-      },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
     ],
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
   },
-  twitter: {
-    card: "summary_large_image",
-    title: profile.siteTitle,
-    description:
-      "Backend developer building reliable PHP, Laravel, MySQL, and ASP.NET applications.",
-    images: ["/og-image.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+};
+
+export const viewport: Viewport = {
+  themeColor: profile.themeColor,
 };
 
 export default function RootLayout({
@@ -91,6 +78,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        {/* Keep the manifest in the head when route metadata is streamed. */}
+        <link rel="manifest" href="/manifest.webmanifest" />
+      </head>
       <body className="relative flex min-h-screen flex-col overflow-x-clip bg-bg font-sans text-text antialiased">
         <ThemeProvider>
           <AnimatedBackground />

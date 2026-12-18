@@ -18,8 +18,7 @@ export function HomeFeaturedProjects({ projects }: { projects: Project[] }) {
                 Recent backend systems
               </h2>
               <p className="mt-3 max-w-xl text-base text-text-muted">
-                A look at production Laravel modules and full-stack web
-                applications.
+                Laravel and .NET projects covering business operations and academic records.
               </p>
             </div>
 

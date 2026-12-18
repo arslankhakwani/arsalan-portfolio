@@ -94,9 +94,9 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
                 {categoryLabel}
               </span>
-              <span className="font-mono text-xs text-text-muted">
-                {project.date}
-              </span>
+              {project.date && (
+                <span className="font-mono text-xs text-text-muted">{project.date}</span>
+              )}
             </div>
 
             <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-text">
